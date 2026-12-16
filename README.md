@@ -1,10 +1,10 @@
 # py_traceer_video
 
-Пакетная видеообработка на Python. Скрипт находит объекты с помощью YOLOv9c, оценивает движение внутри рамок по оптическому потоку Фарнебэка и рисует белые рамки и линии от нижней границы кадра к центрам движущихся объектов.
+A Python script for batch video processing. It detects objects with YOLOv9c, estimates motion within each bounding box using Farnebäck optical flow, and draws white boxes and lines from the bottom of the frame to the centers of moving objects.
 
-## Запуск
+## Usage
 
-Пример для PowerShell с Python 3.12.
+The example below uses PowerShell and Python 3.12.
 
 ```powershell
 python -m venv .venv
@@ -12,13 +12,13 @@ python -m venv .venv
 New-Item -ItemType Directory -Force source
 ```
 
-1. Сохраните [веса YOLOv9c из релиза Ultralytics](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov9c.pt) рядом с `tracers_boxes.py` под именем `yolov9c.pt`.
-2. Положите исходные `.mp4` в `source/`.
-3. Скрипт использует CUDA по умолчанию. Если CUDA недоступна, выставьте `USE_CUDA = False` в начале `tracers_boxes.py`. Для GPU используйте сборку PyTorch с CUDA и при необходимости укажите `CUDA_DEVICE_INDEX`.
-4. Запустите скрипт из корня репозитория.
+1. Save the [YOLOv9c weights from the Ultralytics release](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov9c.pt) as `yolov9c.pt` next to `tracers_boxes.py`.
+2. Put the input `.mp4` files in `source/`.
+3. The script uses CUDA by default. If CUDA is unavailable, set `USE_CUDA = False` near the top of `tracers_boxes.py`. For GPU processing, use a CUDA-enabled PyTorch build and set `CUDA_DEVICE_INDEX` if needed.
+4. Run the script from the repository root.
 
 ```powershell
 .\.venv\Scripts\python.exe tracers_boxes.py
 ```
 
-Готовый ролик появится в `result/` с суффиксом `_tracers.mp4`. Скрипт сохраняет только видеоряд. Порог детекции, порог движения, минимальная площадь рамки и частота запуска YOLO настраиваются константами в начале файла. Исходные и обработанные ролики, веса модели и виртуальное окружение игнорируются Git.
+The script writes video-only files with the `_tracers.mp4` suffix to `result/`. The constants at the top of the script control the detection threshold, motion threshold, minimum box area, and how often YOLO runs. Git ignores input and output videos, model weights, and the virtual environment.
